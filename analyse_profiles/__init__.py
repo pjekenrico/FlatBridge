@@ -1,7 +1,7 @@
 import argparse, os
 import matplotlib.pyplot as plt
 import numpy as np
-from segment_profiles.lvlset_segmentation import Dataframe
+from segment_profiles.lvlset_segmentation_flat import Dataframe
 from analyse_profiles.preprocess_bridge import Bridge
 
 

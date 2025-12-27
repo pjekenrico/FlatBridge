@@ -3,7 +3,6 @@
 import json, argparse, os
 from pprint import pprint
 
-from segment_profiles.lvlset_segmentation import run_segmentation as circ_segmnetation
 from segment_profiles.lvlset_segmentation_flat import (
     run_segmentation as flat_segmentation,
 )
@@ -59,10 +58,7 @@ def run_segmentation_from_json(json_file: str):
     write_json(data, json_file)
     out_file = json_file.replace(".json", "_profiles.npz")
 
-    if data["flat_top"]:
-        contact_lines_data = flat_segmentation(**data)
-    else:
-        contact_lines_data = circ_segmnetation(**data)
+    contact_lines_data = flat_segmentation(**data)
 
     contact_lines_data.save_data(out_file)
     return

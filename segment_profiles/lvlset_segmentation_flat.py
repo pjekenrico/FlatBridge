@@ -1,4 +1,4 @@
-import matplotlib
+import matplotlib, glob, os, re
 import matplotlib.pyplot as plt
 
 matplotlib.use("Qt5Agg")
@@ -14,7 +14,33 @@ from segment_profiles.tools import (
     clip_and_normalize,
 )
 from segment_profiles.find_lsf import find_lsf, gaussian_filter
-from segment_profiles.lvlset_segmentation import get_file_paths, get_image_numbers
+
+def get_file_paths(folder_path: str, extension: str = ".tiff"):
+    # Load all .tiff files in the folder
+    image_files = glob.glob(os.path.join(folder_path, "*" + extension))
+    return sorted(image_files)
+
+
+def get_image_numbers(image_files: list[str]) -> np.ndarray:
+    # Extract image numbers from filenames
+    image_numbers = []
+
+    for f in image_files:
+        # Get the filename without the path
+        basename = os.path.basename(f)
+
+        # Use regex to extract the numeric part (digits after the last underscore, before the extension)
+        match = re.search(r"_(\d+)\.[a-zA-Z0-9]+$", basename)
+
+        if match:
+            # Convert the extracted number to an integer
+            image_number = int(match.group(1))
+            image_numbers.append(image_number)
+        else:
+            raise ValueError(f"Filename format is incorrect: {basename}")
+
+    return np.array(image_numbers)
+
 
 
 class Dataframe(object):
